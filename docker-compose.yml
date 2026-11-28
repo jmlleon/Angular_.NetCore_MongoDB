@@ -1,0 +1,56 @@
+#version: '3.8'
+services:
+  angular:
+    image: web-app    # Docker image for the Angular application    
+    build: 
+     context: ./web      
+     args:
+      - API_URL_A=${API_URL_FOR_ANGULAR}           
+    #environment:
+      #APIUrl: ${API_URL}                                          # Pass the API_URL build argument to the Dockerfile                                     
+    ports:
+    - "${APP_PORT}:80"                                                # Map port 80 on the host to port 4200 in the container
+    networks:
+      - my_network                                           # Attach to the custom network named "my_network"
+    restart: always                                          # Restart policy for the container
+    depends_on:
+      - backend
+
+  backend:
+    image: backend-app                   # Docker image for the backend application                             
+    build:                                               
+       context: api
+       dockerfile: ./WebApplication1/Dockerfile                                        
+    networks:
+      - my_network                                           # Attach to the same "my_network" network
+    ports:
+    - "${API_PORT}"      
+    environment:     
+      - SchoolDBSettings__ConnectionString=${MONGODB_HOST}   
+    restart: always
+    depends_on:
+      - mongodb    
+
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "${MONGODB_PORT}"
+    #environment:
+      #MONGO_INITDB_ROOT_USERNAME: mongo
+      #MONGO_INITDB_ROOT_PASSWORD: secret
+      #MONGO_INITDB_DATABASE: customers
+    networks:
+      - my_network
+    volumes:
+      - ./docker/mongodb/db:/data/db
+      - ./docker/mongodb/dump:/data/db/dump
+      - ./docker/mongodb/mongod.conf:/etc/mongod.conf
+    restart: always 
+     
+networks:
+  my_network:                                                # Define a custom bridge network named "my_network"
+    driver: bridge                                           # Use the bridge network driver
+
+volumes:
+  #db_login_data:                                             # Define a named volume named "db_data2"
+  sqldata:

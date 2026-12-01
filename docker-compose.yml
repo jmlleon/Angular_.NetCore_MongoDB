@@ -34,11 +34,7 @@ services:
   mongodb:
     image: mongo:latest
     ports:
-      - "${MONGODB_PORT}"
-    #environment:
-      #MONGO_INITDB_ROOT_USERNAME: mongo
-      #MONGO_INITDB_ROOT_PASSWORD: secret
-      #MONGO_INITDB_DATABASE: customers
+      - "${MONGODB_PORT}"   
     networks:
       - my_network
     volumes:
@@ -51,6 +47,5 @@ networks:
   my_network:                                                # Define a custom bridge network named "my_network"
     driver: bridge                                           # Use the bridge network driver
 
-volumes:
-  #db_login_data:                                             # Define a named volume named "db_data2"
-  sqldata:
+volumes:                                              
+  sqldata:                                                   # Define a named volume

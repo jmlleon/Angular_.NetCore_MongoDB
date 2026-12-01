@@ -1,7 +1,7 @@
-***FRONTEND***
+***web***
 This is a example of CRUD UI made using Angular 17, Angular Material,Tailwinds, TypeScript and RxJs.
 
-***BACKEND***
+***api***
 This is a simple example project of .Net Core Web API using DDD, DI, CORS, UnitTest(MStest) and MondoDB.
 
 # UI Preview
